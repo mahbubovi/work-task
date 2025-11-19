@@ -12,10 +12,51 @@ const router = createRouter({
     {
       path: '/about',
       name: 'about',
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
+
       component: () => import('../views/AboutView.vue'),
+    },
+    {
+      path: '/categories',
+      name: 'categories',
+
+      component: () => import('../views/CategoryView.vue'),
+    },
+    {
+      path: '/products',
+      name: 'products',
+
+      component: () => import('../views/ProductView.vue'),
+    },
+    {
+      path: '/cart',
+      name: 'cart',
+
+      component: () => import('../views/CartView.vue'),
+    },
+    {
+      path: '/login',
+      name: 'login',
+
+      component: () => import('../views/LoginView.vue'),
+    },
+    {
+      path: '/Dashboard',
+      name: 'dashboard',
+      redirect: '/Dashboard/AdminDashboardView',
+      component: () => import('../layout/AdminDashboard.vue'),
+      meta: { requiresAuth: true },
+      children: [
+        {
+          path: 'AdminDashboard',
+          name: 'Dashboard',
+          component: () => import('../views/Dashboard/AdminDashboardView.vue'),
+        },
+                {
+          path: 'DashboardCategory',
+          name: 'admincategory',
+          component: () => import('../views/Dashboard/DashboardCategoryView.vue'),
+        },
+      ],
     },
   ],
 })
